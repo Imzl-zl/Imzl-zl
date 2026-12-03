@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="417" height="194" viewBox="0 0 417 194" role="img" aria-label="[2] dsh-oncall.ts — dsh-oncall">
+  <title>[2] dsh-oncall.ts — dsh-oncall</title>
+  <rect x="0.5" y="0.5" width="416" height="193" fill="#0E151A" stroke="#22313D" stroke-width="1"/>
+
+  <!-- Top tmux Pane Tab Header -->
+  <rect x="1" y="1" width="415" height="28" fill="#11181E"/>
+  <line x1="0.5" y1="29.5" x2="416.5" y2="29.5" stroke="#22313D" stroke-width="1"/>
+  <rect x="1" y="1" width="4" height="28" fill="#F472B6"/>
+  <text x="14" y="19" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11" font-weight="700" fill="#E6F1F5">[2] dsh-oncall.ts</text>
+  <text x="399" y="18.5" text-anchor="end" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10" fill="#A8BDC9"><tspan fill="#F472B6">■</tspan> ★ 1</text>
+
+  <!-- Pane Content -->
+  <text x="18" y="60" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="18.0" font-weight="700" fill="#E6F1F5">dsh-oncall</text>
+  <text x="399" y="58" text-anchor="end" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" fill="#F472B6">dsh-oncall &#8599;</text>
+
+  <text x="18" y="88" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11" fill="#A8BDC9"><tspan fill="#647B8A">&gt;</tspan> Transparent cross-provider failover routing</text>
+  <text x="18" y="108" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11" fill="#A8BDC9"><tspan fill="#647B8A">&gt;</tspan> for DeepSeek Harness agents.</text>
+
+  <!-- Terminal Spec &amp; Bottom Prompt Line -->
+  <line x1="18" y1="146.5" x2="399" y2="146.5" stroke="#19242D" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="18" y="162" width="7" height="7" fill="#F472B6" shape-rendering="crispEdges"/>
+  <text x="32" y="169.5" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" fill="#647B8A">TypeScript · DSH Plugin · 1 ★</text>
+  <text x="399" y="169.5" text-anchor="end" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11" font-weight="700" fill="#34D399">&#8629;</text>
+</svg>

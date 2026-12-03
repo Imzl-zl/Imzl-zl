@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="306" viewBox="0 0 846 306" role="img" aria-label="Imzl-zl — Retro CRT Terminal TUI Profile">
+  <title>imzl-zl@github: ~/profile</title>
+  <defs>
+    <pattern id="scan-hero-dark" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#FFFFFF" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <style>
+    @keyframes ttyBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.12; }
+    }
+    .tty-cursor { animation: ttyBlink 1.3s steps(1, end) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .tty-cursor { animation: none !important; }
+    }
+  </style>
+
+  <!-- Terminal Window Frame -->
+  <rect x="0.5" y="0.5" width="845" height="305" fill="#0A0F12" stroke="#22313D" stroke-width="1"/>
+  <rect x="1" y="29" width="844" height="252" fill="url(#scan-hero-dark)"/>
+
+  <!-- Top TTY Title Bar -->
+  <rect x="1" y="1" width="844" height="28" fill="#11181E"/>
+  <line x1="0.5" y1="29.5" x2="845.5" y2="29.5" stroke="#22313D" stroke-width="1"/>
+  <rect x="14" y="11" width="8" height="8" fill="#F87171" shape-rendering="crispEdges"/>
+  <rect x="28" y="11" width="8" height="8" fill="#FBBF24" shape-rendering="crispEdges"/>
+  <rect x="42" y="11" width="8" height="8" fill="#34D399" shape-rendering="crispEdges"/>
+  <text x="423" y="19" text-anchor="middle" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11" font-weight="600" fill="#A8BDC9">imzl-zl@github: ~/profile — zsh</text>
+  <text x="832" y="19" text-anchor="end" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" fill="#647B8A">tmux 3.4</text>
+
+  <!-- Split tmux Vertical Divider -->
+  <line x1="296.5" y1="29.5" x2="296.5" y2="281.5" stroke="#22313D" stroke-width="1"/>
+
+  <!-- Left Pane: Real GitHub Avatar (24x24 pixels) + $ whoami -->
+  <text x="18" y="52" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" fill="#647B8A">[pane 0: identity]</text>
+  <g shape-rendering="crispEdges"><rect x="57.0" y="65.0" width="146.0" height="146.0" fill="#E6F1F5" stroke="#22313D" stroke-width="1"/><path fill="#0A0F12" d="M157.0 120.0h9.0v9.0h-9.0zM85.0 129.0h18.0v9.0h-18.0zM148.0 129.0h18.0v9.0h-18.0zM85.0 138.0h18.0v9.0h-18.0zM112.0 156.0h36.0v9.0h-36.0z"/></g>
+
+  <text x="20" y="236" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#34D399">$ <tspan fill="#A8BDC9">whoami</tspan></text>
+  <text x="20" y="256" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="12" font-weight="700" fill="#E6F1F5">Imzl-zl</text>
+  <rect class="tty-cursor" x="80" y="245" width="7" height="13" fill="#34D399" shape-rendering="crispEdges"/>
+
+  <!-- Right Pane: neofetch Profile Readout -->
+  <text x="316" y="52" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" fill="#647B8A">[pane 1: neofetch --github]</text>
+  <text x="316" y="75" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="14" font-weight="700" fill="#34D399">imzl-zl<tspan fill="#647B8A">@</tspan><tspan fill="#38BDF8">github.com</tspan></text>
+  <line x1="316" y1="84.5" x2="826" y2="84.5" stroke="#22313D" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="316" y="104" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" font-weight="700" fill="#38BDF8">role     </text><text x="394" y="104" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#647B8A">:</text><text x="408" y="104" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#E6F1F5">Tooling Maker · Plugin Author</text>
+  <text x="316" y="126" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" font-weight="700" fill="#38BDF8">focus    </text><text x="394" y="126" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#647B8A">:</text><text x="408" y="126" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#E6F1F5">DeepSeek Harness plugins &amp; agents</text>
+  <text x="316" y="148" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" font-weight="700" fill="#38BDF8">stack    </text><text x="394" y="148" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#647B8A">:</text><text x="408" y="148" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#E6F1F5">JavaScript · TypeScript · Dart · Python · C#</text>
+  <text x="316" y="170" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" font-weight="700" fill="#38BDF8">flagship </text><text x="394" y="170" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#647B8A">:</text><text x="408" y="170" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#E6F1F5">dsh-toolbox-ui ★49 · dsh-mobile ★8</text>
+  <text x="316" y="192" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" font-weight="700" fill="#38BDF8">repos    </text><text x="394" y="192" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#647B8A">:</text><text x="408" y="192" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#E6F1F5">108 public · tooling, automation &amp; weird toys</text>
+  <text x="316" y="214" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" font-weight="700" fill="#38BDF8">locale   </text><text x="394" y="214" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#647B8A">:</text><text x="408" y="214" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11.5" fill="#E6F1F5">Asia/Shanghai · UTC+8</text>
+  <rect x="316" y="242" width="20" height="11" fill="#1F2D38" shape-rendering="crispEdges"/><rect x="340" y="242" width="20" height="11" fill="#F87171" shape-rendering="crispEdges"/><rect x="364" y="242" width="20" height="11" fill="#34D399" shape-rendering="crispEdges"/><rect x="388" y="242" width="20" height="11" fill="#FBBF24" shape-rendering="crispEdges"/><rect x="412" y="242" width="20" height="11" fill="#60A5FA" shape-rendering="crispEdges"/><rect x="436" y="242" width="20" height="11" fill="#F472B6" shape-rendering="crispEdges"/><rect x="460" y="242" width="20" height="11" fill="#38BDF8" shape-rendering="crispEdges"/><rect x="484" y="242" width="20" height="11" fill="#E6F1F5" shape-rendering="crispEdges"/>
+  <text x="826" y="251" text-anchor="end" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10" fill="#647B8A">shell: pwsh · os: win11</text>
+
+  <!-- Bottom tmux Status Bar -->
+  <rect x="1" y="281" width="844" height="24" fill="#111A21"/>
+  <line x1="0.5" y1="281.5" x2="845.5" y2="281.5" stroke="#22313D" stroke-width="1"/>
+  <rect x="1" y="281" width="74" height="24" fill="#34D399"/>
+  <text x="38" y="297" text-anchor="middle" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" font-weight="700" fill="#071412">NORMAL</text>
+  <text x="88" y="297" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" fill="#E6F1F5"><tspan fill="#34D399" font-weight="700">0:profile*</tspan>  <tspan fill="#A8BDC9">1:dsh-toolbox  2:dsh-oncall  3:dsh-mobile  4:dsh-redo</tspan></text>
+  <text x="832" y="297" text-anchor="end" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" fill="#647B8A">UTF-8 │ MIT │ 100%</text>
+</svg>

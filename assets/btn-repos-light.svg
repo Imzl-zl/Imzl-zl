@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="30" viewBox="0 0 150 30" role="img" aria-label="gh repo list">
+  <rect x="0.5" y="0.5" width="149" height="29" fill="#FCFBF7" stroke="#C5BFAF" stroke-width="1"/>
+  <text x="11" y="19" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11" font-weight="700" fill="#0E7C5B">$ <tspan font-weight="500" fill="#6E7B85">gh </tspan><tspan font-weight="700" fill="#182026">repo list</tspan></text>
+  <text x="140" y="19" text-anchor="end" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11" fill="#0E7C5B">&#8599;</text>
+</svg>
