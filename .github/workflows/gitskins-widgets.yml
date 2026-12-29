@@ -27,7 +27,7 @@ jobs:
           python scripts/generate_live_widgets.py \
             --username "${{ github.repository_owner }}" \
             --theme "crt-terminal" \
-            --widgets "github-stats:2,coding-rhythm:2,contrib-skyline:4,commit-streak:2,recent-activity:2" \
+            --widgets "github-stats:2,coding-rhythm:2,contrib-skyline:4,commit-streak:2,recent-activity:2,repo-cards:4" \
             --city "Shanghai" \
             --tz-offset "8" \
             --rss-url "" \

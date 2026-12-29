@@ -21,11 +21,10 @@
 </p>
 
 <p>
-  <a href="https://github.com/Imzl-zl/dsh-toolbox-ui"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-toolbox-dark.svg"><img src="./assets/card-toolbox-light.svg" alt="[1] dsh-toolbox-ui.js" width="49%"></picture></a>&nbsp;<a href="https://github.com/Imzl-zl/dsh-oncall"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-oncall-dark.svg"><img src="./assets/card-oncall-light.svg" alt="[2] dsh-oncall.ts" width="49%"></picture></a>
-</p>
-
-<p>
-  <a href="https://github.com/Imzl-zl/deepseek-harness-mobile"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-mobile-dark.svg"><img src="./assets/card-mobile-light.svg" alt="[3] dsh-mobile.dart" width="49%"></picture></a>&nbsp;<a href="https://github.com/Imzl-zl/dsh-redo"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-redo-dark.svg"><img src="./assets/card-redo-light.svg" alt="[4] dsh-redo.ts" width="49%"></picture></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/live-repo-cards-dark.svg">
+    <img src="./assets/live-repo-cards-light.svg" alt="repo-cards" width="100%">
+  </picture>
 </p>
 
 <p>

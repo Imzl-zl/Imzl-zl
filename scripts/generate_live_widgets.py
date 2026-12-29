@@ -1626,6 +1626,104 @@ def render_recent_activity_svg(data: dict, theme_id: str, mode: str, span: int, 
 </svg>"""
 
 
+
+REPO_CARD_DEFAULTS = [
+    {"repo": "dsh-toolbox-ui", "tab": "[1] dsh-toolbox-ui.js", "accent": "cyan"},
+    {"repo": "dsh-oncall", "tab": "[2] dsh-oncall.ts", "accent": "magenta"},
+    {"repo": "deepseek-harness-mobile", "tab": "[3] dsh-mobile.dart", "accent": "green"},
+    {"repo": "dsh-redo", "tab": "[4] dsh-redo.ts", "accent": "amber"},
+]
+
+
+def fetch_repo_cards(username: str, token: str, demo: bool) -> dict:
+    """Fetch live star counts + descriptions for the 4 flagship repos."""
+    handle = (username or "").lstrip("@")
+    cards = []
+    for cfg in REPO_CARD_DEFAULTS:
+        name = cfg["repo"]
+        cards.append({**cfg, "stars": 0, "lang": "", "desc": "", "pushed": ""})
+    if demo or not handle:
+        for i, cfg in enumerate(cards):
+            cfg["stars"] = [49, 1, 8, 5][i]
+            cfg["lang"] = ["JavaScript", "TypeScript", "Dart", "TypeScript"][i]
+            cfg["desc"] = "DSH plugin / panel" if i < 3 else "DSH plugin"
+            cfg["pushed"] = "2026-12-01"
+        return {"username": handle or "demo", "cards": cards}
+    headers = {"Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    for cfg in cards:
+        try:
+            data = http_get_json(
+                f"https://api.github.com/repos/{urllib.parse.quote(handle)}/{urllib.parse.quote(cfg['repo'])}",
+                headers,
+            )
+            cfg["stars"] = int(data.get("stargazers_count") or 0)
+            cfg["lang"] = str(data.get("language") or "")
+            cfg["desc"] = str(data.get("description") or "")
+            cfg["pushed"] = str(data.get("pushed_at") or "")[:10]
+        except Exception as exc:
+            print(f"[warn] repo-cards fetch failed for {cfg['repo']} ({exc})", file=sys.stderr)
+    return {"username": handle, "cards": cards}
+
+
+def render_repo_cards_svg(data: dict, theme_id: str, mode: str, span: int, accent: str, animated: bool) -> str:
+    """Render a 846x160 single-row widget with 4 repo cards side by side."""
+    t = resolve_tokens(theme_id, mode, accent)
+    w = col_span_to_px(max(2, min(4, span)))  # 846 for span=4
+    h = 160
+    uid = f"rcards-{theme_id}-{mode}-c{span}"
+    handle = str(data.get("username") or "developer")
+    defs, chrome, top, pad = render_theme_frame(
+        uid, theme_id, mode, t, w, h, "REPO CARDS", f"@{fit_text(handle, 110, 9.2, True)}"
+    )
+    cards = data.get("cards") or []
+    n = len(cards)
+    if n == 0:
+        n = 1
+    cell_w = (w - pad * 2) / n
+    accent_keys = ["accent", "highlight", "secondary", "tertiary"]
+    rows: list[str] = []
+    for idx, card in enumerate(cards[:n]):
+        x0 = pad + idx * cell_w
+        x1 = x0 + cell_w
+        acc_key = card.get("accent") if isinstance(card, dict) else accent_keys[idx % len(accent_keys)]
+        # Map friendly accent names to token keys
+        acc_map = {"cyan": "secondary", "magenta": "highlight", "green": "accent", "amber": "tertiary"}
+        acc = t.get(acc_map.get(acc_key, acc_key), t["accent"])
+        tab = str(card.get("tab") or f"[{idx+1}]")
+        title = str(card.get("repo") or "repo")
+        stars = int(card.get("stars") or 0)
+        lang = str(card.get("lang") or "")
+        desc = str(card.get("desc") or "")
+        pushed = str(card.get("pushed") or "")
+        # Card chrome: top accent bar + tab label + star badge
+        rows.append(f'  <rect x="{x0:.1f}" y="{top}" width="{cell_w:.1f}" height="{h - top - 8}" fill="{t["surface"]}" stroke="{t["borderSoft"]}" stroke-width="0.8"/>')
+        rows.append(f'  <rect x="{x0:.1f}" y="{top}" width="3" height="{h - top - 8}" fill="{acc}"/>')
+        # Tab + status
+        rows.append(f'  <text x="{x0 + 10}" y="{top + 16}" font-family=\'{FONT_MONO}\' font-size="9.5" font-weight="700" fill="{t["ink"]}">{esc(tab)}</text>')
+        rows.append(f'  <text x="{x1 - 10}" y="{top + 15}" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9" fill="{t["muted"]}"><tspan fill="{acc}">■</tspan> ★ {stars}</text>')
+        # Title (repo name) — larger, bold
+        title_px = min(15.0, (cell_w - 24) / (len(title) * 0.62))
+        title_px = max(10.0, title_px)
+        rows.append(f'  <text x="{x0 + 10}" y="{top + 38}" font-family=\'{FONT_MONO}\' font-size="{title_px:.1f}" font-weight="700" fill="{t["ink"]}">{esc(title)}</text>')
+        # Star count big
+        rows.append(f'  <text x="{x0 + 10}" y="{top + 58}" font-family=\'{FONT_MONO}\' font-size="22" font-weight="800" fill="{acc}">★{stars}</text>')
+        # Description (2 lines max, fitted)
+        desc1 = fit_text(desc, cell_w - 20, 9.5, theme_id == "crt-terminal")
+        rows.append(f'  <text x="{x0 + 10}" y="{top + 78}" font-family=\'{FONT_MONO if theme_id == "crt-terminal" else FONT_SANS}\' font-size="9.5" fill="{t["sub"]}">{esc(desc1)}</text>')
+        # Footer: lang + pushed date
+        footer = " · ".join(filter(None, [lang, pushed]))
+        footer = fit_text(footer, cell_w - 20, 8.5, theme_id == "crt-terminal")
+        rows.append(f'  <text x="{x0 + 10}" y="{h - 14}" font-family=\'{FONT_MONO}\' font-size="8.5" fill="{t["muted"]}">{esc(footer)}</text>')
+        # Divider between cards
+        if idx < n - 1:
+            rows.append(f'  <line x1="{x1:.1f}" y1="{top + 4}" x2="{x1:.1f}" y2="{h - 12}" stroke="{t["borderSoft"]}" stroke-width="0.8"/>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Repo Cards for @{esc(handle)}">
+  <title>Repo Cards — @{esc(handle)}</title>{f'<defs>{defs}</defs>' if defs else ''}
+  {chrome}
+{"".join(rows)}
+</svg>"""
 def parse_widget_specs(raw: str) -> list[tuple[str, int]]:
     defaults = {
         "github-stats": 2,
@@ -1638,6 +1736,7 @@ def parse_widget_specs(raw: str) -> list[tuple[str, int]]:
         "contrib-skyline": 4,
         "commit-streak": 2,
         "recent-activity": 2,
+        "repo-cards": 4,
     }
     out: list[tuple[str, int]] = []
     for part in (raw or "").split(","):
@@ -1706,6 +1805,10 @@ def generate_one(wid: str, span: int, theme_id: str, mode: str, args: argparse.N
         if "activity" not in cache:
             cache["activity"] = fetch_recent_activity(args.username, token, args.demo)
         return render_recent_activity_svg(cache["activity"], theme_id, mode, span, args.accent, animated)
+    if wid == "repo-cards":
+        if "repo_cards" not in cache:
+            cache["repo_cards"] = fetch_repo_cards(args.username, token, args.demo)
+        return render_repo_cards_svg(cache["repo_cards"], theme_id, mode, span, args.accent, animated)
     raise ValueError(f"Unknown live widget: {wid}")
 
 
@@ -1738,6 +1841,7 @@ def main() -> None:
             ("contrib-skyline", 4),
             ("commit-streak", 2),
             ("recent-activity", 2),
+            ("repo-cards", 4),
         ]
         count = 0
         for tid in THEME_TOKENS:
